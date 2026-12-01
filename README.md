@@ -1,17 +1,5 @@
 # 清映图片查看器（QingYing）
 
-<p align="center">
-  <!-- 最新版本 -->
-  <img src="https://img.shields.io/github/v/release/sd-12/qingying?label=最新版本&style=flat-square&color=1E3A8A">
-  <!-- 总下载量 -->
-  <img src="https://img.shields.io/github/downloads/sd-12/qingying/total?label=总下载量&style=flat-square&color=3B82F6">
-  <!-- 平台 -->
-  <img src="https://img.shields.io/badge/平台-Windows-1A1D22?style=flat-square&logo=windows">
-</p>
-
-<p align="center">
-  📥 <a href="https://github.com/sd-12/qingying/releases/latest">前往 Releases 下载</a>
-</p>
 全功能免费 Windows 桌面图片查看与处理工具。
 Rust + Tauri 2.0 + Vue 3 + TypeScript + TailwindCSS 3 + Pinia。单文件便携、无广告、无会员。
 
@@ -62,6 +50,19 @@ cargo test --manifest-path src-tauri/Cargo.toml --lib   # 后端自检（4 项�
 npm run tauri build -- --no-bundle  # 构建单文件便携版
 # 产物: src-tauri/target/release/qingying.exe
 ```
+
+## 快速使用
+
+### 下载运行
+前往 GitHub Releases 下载对应版本，开箱即用，无需安装：
+
+> 📦 **便携版（推荐）**：单 exe 文件，双击直接运行  
+
+<p align="left">
+  <a href="https://github.com/sd12-c/qingying/releases/latest">
+    <img src="https://img.shields.io/badge/📥_点击下载最新版-1E3A8A?style=for-the-badge&logo=windows&logoColor=white" alt="下载最新版">
+  </a>
+</p>
 
 ## 架构
 
