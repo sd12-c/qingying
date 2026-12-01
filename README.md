@@ -1,12 +1,18 @@
 # 清映图片查看器（QingYing）
 
 <p align="center">
-  <a href="https://github.com/sd12-c/qingying/releases/latest">
-    <img src="https://img.shields.io/badge/📥_下载最新版-1E3A8A?style=for-the-badge&logo=windows&logoColor=white" alt="下载最新版">
-  </a>
+  <!-- 最新版本 -->
+  <img src="https://img.shields.io/github/v/release/sd-12/qingying?label=最新版本&style=flat-square&color=1E3A8A">
+  <!-- 总下载量 -->
+  <img src="https://img.shields.io/github/downloads/sd-12/qingying/total?label=总下载量&style=flat-square&color=3B82F6">
+  <!-- 平台 -->
+  <img src="https://img.shields.io/badge/平台-Windows-1A1D22?style=flat-square&logo=windows">
 </p>
 
-全功能免费 Windows 桌面图片查看与处理工具，对标 WPS 图片查看器。
+<p align="center">
+  📥 <a href="https://github.com/sd-12/qingying/releases/latest">前往 Releases 下载</a>
+</p>
+全功能免费 Windows 桌面图片查看与处理工具。
 Rust + Tauri 2.0 + Vue 3 + TypeScript + TailwindCSS 3 + Pinia。单文件便携、无广告、无会员。
 
 ## 功能清单
