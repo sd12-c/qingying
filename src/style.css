@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================= 全局基础 ================= */
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  @apply text-neutral-100 antialiased select-none;
+  font-family: "Inter", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  /* 冷黑：中心微亮 + 四周压暗，保持暗房氛围但收敛彩度 */
+  background: radial-gradient(
+    120% 92% at 50% 36%,
+    #14171c 0%,
+    #0b0d10 58%,
+    #07090c 100%
+  );
+}
+
+html:not(.dark) body {
+  @apply text-neutral-800;
+  background: radial-gradient(
+    120% 92% at 50% 36%,
+    #ffffff 0%,
+    #f3f5f8 58%,
+    #e8ebf0 100%
+  );
+}
+
+/* 细腻噪点颗粒层（全屏覆盖，无交互影响） */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html:not(.dark) body::after {
+  opacity: 0.025;
+}
+
+/* 禁用 WebView 默认拖拽/选择 */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ================= 滚动条 ================= */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full;
+  background: rgba(59, 130, 246, 0.22);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: rgba(30, 58, 138, 0.2);
+}
+
+/* ================= 透明图片棋盘格 ================= */
+.checkerboard {
+  background-image: linear-gradient(45deg, #1a1d22 25%, transparent 25%),
+    linear-gradient(-45deg, #1a1d22 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1a1d22 75%),
+    linear-gradient(-45deg, transparent 75%, #1a1d22 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0px;
+  background-color: #0f1216;
+}
+html:not(.dark) .checkerboard {
+  background-image: linear-gradient(45deg, #e2e6ec 25%, transparent 25%),
+    linear-gradient(-45deg, #e2e6ec 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e2e6ec 75%),
+    linear-gradient(-45deg, transparent 75%, #e2e6ec 75%);
+  background-color: #f7f8fa;
+}
+
+/* ================= 玻璃拟态面板 ================= */
+.glass {
+  background-color: rgba(26, 29, 34, 0.9);
+  @apply backdrop-blur-xl;
+}
+html:not(.dark) .glass {
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+/* ================= 通用表单 / 对话框控件 ================= */
+@layer components {
+  .qy-input {
+    @apply h-9 w-full rounded-lg border border-white/10 bg-white/5 px-3 text-xs text-neutral-200
+      outline-none transition-colors duration-150 placeholder:text-neutral-600
+      focus:border-accent/60 focus:bg-white/10;
+  }
+  html:not(.dark) .qy-input {
+    @apply border-black/10 bg-black/[0.03] text-neutral-700 placeholder:text-neutral-400
+      focus:border-accent-deep/50 focus:bg-white;
+  }
+  .qy-label {
+    @apply mb-1.5 block text-[11px] font-medium tracking-wide text-neutral-400;
+  }
+  html:not(.dark) .qy-label {
+    @apply text-neutral-500;
+  }
+  .qy-card {
+    @apply rounded-xl border border-white/10 bg-white/[0.03] p-3;
+  }
+  html:not(.dark) .qy-card {
+    @apply border-black/10 bg-black/[0.02];
+  }
+  .qy-section-title {
+    @apply mb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-accent-light/80;
+  }
+  html:not(.dark) .qy-section-title {
+    @apply text-accent-deep/80;
+  }
+  .qy-btn {
+    @apply inline-flex h-9 select-none items-center justify-center gap-2 rounded-lg px-4 text-xs
+      font-medium transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .qy-btn-primary {
+    @apply bg-accent text-white shadow-glow hover:bg-accent-light active:scale-[0.98];
+  }
+  .qy-btn-ghost {
+    @apply border border-white/10 text-neutral-300 hover:bg-white/10 hover:text-white;
+  }
+  html:not(.dark) .qy-btn-ghost {
+    @apply border-black/10 text-neutral-600 hover:bg-black/5 hover:text-neutral-900;
+  }
+  .qy-chip {
+    @apply select-none rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] text-neutral-400
+      transition-all duration-150 hover:border-accent/50 hover:text-accent-light;
+  }
+  .qy-chip-on {
+    @apply border-accent/60 bg-accent/20 text-accent-light;
+  }
+  html:not(.dark) .qy-chip {
+    @apply border-black/10 text-neutral-500;
+  }
+  html:not(.dark) .qy-chip-on {
+    @apply border-accent-deep/50 bg-accent/15 text-accent-deep;
+  }
+  .qy-check {
+    @apply flex cursor-pointer select-none items-center gap-2 text-xs text-neutral-300;
+  }
+  html:not(.dark) .qy-check {
+    @apply text-neutral-600;
+  }
+}
+
+.qy-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  accent-color: #3b82f6;
+  cursor: pointer;
+}
+.qy-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #1e3a8a;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+}
+html:not(.dark) .qy-range {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* 原生 color / select 修正 */
+.qy-input[type="color"] {
+  padding: 3px;
+  cursor: pointer;
+}
+select.qy-input {
+  cursor: pointer;
+}
+
+
